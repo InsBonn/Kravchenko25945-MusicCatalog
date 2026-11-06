@@ -2,6 +2,7 @@ set(CORE_SOURCES
     common/types.cpp
     common/errors.cpp
     model/entity.cpp
+    model/person.cpp
 )
 
 add_library(music_core STATIC ${CORE_SOURCES})
