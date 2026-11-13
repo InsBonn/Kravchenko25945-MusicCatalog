@@ -4,6 +4,8 @@ set(CORE_SOURCES
     model/entity.cpp
     model/person.cpp
     model/track.cpp
+    model/album.cpp
+    model/playlist.cpp
 )
 
 add_library(music_core STATIC ${CORE_SOURCES})
