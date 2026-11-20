@@ -6,6 +6,7 @@ set(CORE_SOURCES
     model/track.cpp
     model/album.cpp
     model/playlist.cpp
+    catalog/catalog.cpp
 )
 
 add_library(music_core STATIC ${CORE_SOURCES})
