@@ -7,6 +7,7 @@ set(CORE_SOURCES
     model/album.cpp
     model/playlist.cpp
     catalog/catalog.cpp
+    factory/entity_factory.cpp
 )
 
 add_library(music_core STATIC ${CORE_SOURCES})

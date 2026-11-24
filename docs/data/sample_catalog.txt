@@ -1,0 +1,22 @@
+# Sample catalog. Fields are separated by ';'.
+# artist;ID;name;country
+# track;ID;title;artist_id;duration;year;genre;plays
+# album;ID;title;artist_id;year
+# playlist;ID;title;owner_id
+# albumtrack;album_id;track_id
+# item;playlist_id;track_id;title;duration
+artist;1;Alexander Volkov;Russia
+artist;2;Nina Simone;USA
+track;3;The Wizard of Oz;1;245;1939;other;12
+track;4;Sinnerman;2;623;1965;jazz;58
+track;5;Feeling Good;2;178;1965;jazz;91
+track;6;Oblivion;1;321;1974;classical;4
+album;7;Old Songs;1;1974
+album;8;Jazz Evening;2;1965
+playlist;9;Morning;1
+albumtrack;7;3
+albumtrack;7;6
+albumtrack;8;4
+albumtrack;8;5
+item;9;5;Feeling Good;178
+item;9;3;The Wizard of Oz;245
