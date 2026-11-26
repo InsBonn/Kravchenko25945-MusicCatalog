@@ -8,6 +8,7 @@ set(CORE_SOURCES
     model/playlist.cpp
     catalog/catalog.cpp
     factory/entity_factory.cpp
+    factory/catalog_loader.cpp
 )
 
 add_library(music_core STATIC ${CORE_SOURCES})
@@ -20,3 +21,6 @@ if(MSVC)
 else()
     target_compile_options(music_core PRIVATE -Wall -Wextra -Werror)
 endif()
+
+add_executable(music_app main.cpp)
+target_link_libraries(music_app PRIVATE music_core)
