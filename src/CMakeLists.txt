@@ -24,3 +24,7 @@ endif()
 
 add_executable(music_app main.cpp)
 target_link_libraries(music_app PRIVATE music_core)
+
+if(MUSIC_BUILD_GUI)
+    add_subdirectory(gui)
+endif()
