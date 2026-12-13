@@ -8,42 +8,41 @@
 
 namespace music {
 
-/**
- * \brief Common part of every object kept in the catalog.
- *
- * The class stores the identifier and the title and keeps the title in a
- * normalised form: leading and trailing spaces are removed, an empty title is
- * rejected. Objects of this class are not created directly, the class has
- * pure virtual functions.
- */
+/// Common base for every catalog object.
 class Entity {
 public:
-    /// Creates an object with a new identifier.
+    /// Creates an object with a new id.
     explicit Entity(std::string title);
 
-    /// Creates an object with the given identifier, used while loading a file.
+    /// Creates an object with a saved id.
     Entity(Id id, std::string title);
 
+    /// Copies the object.
     Entity(const Entity& other) = default;
+    /// Moves the object.
     Entity(Entity&& other) noexcept = default;
+    /// Copies the object data.
     Entity& operator=(const Entity& other) = default;
+    /// Moves the object data.
     Entity& operator=(Entity&& other) noexcept = default;
 
+    /// Deletes the object.
     virtual ~Entity();
 
+    /// Returns the object id.
     Id id() const noexcept { return id_; }
     const std::string& title() const noexcept;
 
-    /// Sets the title after normalisation. Throws ValidationError on empty text.
+    /// Stores a new title after the space check.
     void set_title(std::string title);
 
-    /// Human readable description, implemented by every child class.
+    /// Returns a short text about the object.
     virtual std::string describe() const = 0;
 
-    /// Short name of the stored type: "track", "album", "artist", "playlist".
+    /// Returns the type name, for example "track".
     virtual std::string kind() const = 0;
 
-    /// Number of objects created by the constructor with automatic id.
+    /// Counts the objects made with a new id.
     static std::size_t created();
 
 private:
@@ -52,7 +51,7 @@ private:
     static std::size_t created_;
 };
 
-/// Writes the result of describe() into the stream.
+/// Writes the object text into the stream.
 std::ostream& operator<<(std::ostream& out, const Entity& entity);
 
 } // namespace music

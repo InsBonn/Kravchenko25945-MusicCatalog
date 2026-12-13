@@ -10,13 +10,7 @@
 
 namespace music {
 
-/**
- * \brief Album aggregates its tracks.
- *
- * The album does not own the tracks: they are stored in the catalog and may be
- * referenced by other objects, so shared pointers are used here. Deleting the
- * album does not delete its tracks.
- */
+/// Album groups its tracks.
 class Album final : public Entity {
 public:
     Album(std::string title, Id artist_id, unsigned year);
@@ -25,13 +19,14 @@ public:
     Id artist_id() const noexcept;
     unsigned year() const noexcept;
 
-    /// Adds a track. A null pointer is rejected with ValidationError.
+    /// Adds a track and rejects a null pointer.
     void add_track(std::shared_ptr<Track> track);
 
     const std::vector<std::shared_ptr<Track>>& tracks() const noexcept;
+    /// Returns the number of tracks.
     std::size_t size() const noexcept { return tracks_.size(); }
 
-    /// Sum of the track durations in seconds.
+    /// Returns the total length in seconds.
     Duration total_duration() const;
 
     std::string kind() const override;

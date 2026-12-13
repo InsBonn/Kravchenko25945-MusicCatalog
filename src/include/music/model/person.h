@@ -6,7 +6,7 @@
 
 namespace music {
 
-/// Base class for every person. Entity is a virtual base for this class.
+/// Base class for every person.
 class Person : public virtual Entity {
 public:
     explicit Person(std::string name);
@@ -22,7 +22,7 @@ public:
     Artist(std::string name, std::string country);
     Artist(Id id, std::string name, std::string country);
 
-    /// Country of the artist, may be empty.
+    /// Returns the artist country.
     const std::string& country() const noexcept;
 
     std::string kind() const override;
@@ -38,7 +38,7 @@ public:
     User(std::string name, std::string login);
     User(Id id, std::string name, std::string login);
 
-    /// Login is stored in lower case, spaces are not allowed.
+    /// Returns the login in lower case.
     const std::string& login() const noexcept;
 
     std::string kind() const override;
@@ -49,10 +49,6 @@ private:
 };
 
 /// Artist who also owns playlists.
-///
-/// Artist and User are inherited virtually, so a Curator has exactly one
-/// Person part, one id and one name. The most derived class initialises the
-/// virtual base Person itself.
 class Curator final : public Artist, public User {
 public:
     Curator(std::string name, std::string country, std::string login);

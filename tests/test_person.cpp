@@ -7,7 +7,7 @@
 #include "music/model/entity.h"
 #include "music/model/person.h"
 
-// country is trimmed and a blank country becomes empty
+// Trims the country and clears a blank one.
 TEST(PersonCase, ArtistCountryIsTrimmed)
 {
     music::Artist artist("Jean", "  France  ");
@@ -18,7 +18,7 @@ TEST(PersonCase, ArtistCountryIsTrimmed)
     EXPECT_TRUE(unknown.country().empty());
 }
 
-// login is trimmed and lowercased, spaces and an empty login fail
+// Trims the login and makes it lowercase.
 TEST(PersonCase, login_is_normalised)
 {
     music::User user("Alice", "  AliceSmith ");
@@ -31,7 +31,7 @@ TEST(PersonCase, login_is_normalised)
     EXPECT_THROW(music::User("Bob", ""), music::ValidationError);
 }
 
-// a curator shares one id across the person, artist and user roles
+// Checks the curator id.
 TEST(PersonCase, CuratorHasOneIdentity)
 {
     const std::size_t before = music::Entity::created();
@@ -53,7 +53,7 @@ TEST(PersonCase, CuratorHasOneIdentity)
     EXPECT_EQ(user.login(), "msmith");
 }
 
-// ids 41, 42, 43 are loaded ids, all fields stay as given
+// Checks ids and fields.
 TEST(PersonCase, IdConstructorKeepsFields)
 {
     music::Person person(41, "Just a person");
@@ -69,7 +69,7 @@ TEST(PersonCase, IdConstructorKeepsFields)
     EXPECT_EQ("asmith", user.login());
 }
 
-// describe and kind cover the artist, user, curator and person views
+// Checks describe and kind for all roles.
 TEST(PersonCase, describe_shows_fields)
 {
     music::Artist artist(50, "Freddie", "UK");

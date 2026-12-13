@@ -11,6 +11,7 @@
 
 namespace {
 
+// Fills the catalog with demo data.
 void fill_demo(music::Catalog& catalog)
 {
     std::shared_ptr<music::Artist> floyd = catalog.add_artist("Pink Floyd", "UK");
@@ -32,6 +33,7 @@ void fill_demo(music::Catalog& catalog)
     evening->add_item(*money);
 }
 
+// Writes the first playlist to the screen.
 void print_playlist(music::Catalog& catalog)
 {
     if (catalog.playlists().empty()) {
@@ -48,17 +50,18 @@ void print_playlist(music::Catalog& catalog)
 
 } // namespace
 
+// Runs the demo program.
 int main(int argc, char* argv[])
 {
     music::Catalog catalog;
     music::CatalogLoader loader(catalog);
 
-    // A path argument loads a saved file, otherwise the program fills a small demo catalog.
+    // Loads a file or the demo catalog.
     if (argc > 1) {
         try {
             loader.load(argv[1]);
         } catch (const music::CatalogError& error) {
-            // A broken file ends the run, a half loaded catalog is not printed.
+            // Stops on a bad file.
             std::cerr << "cannot load catalog: " << error.what() << '\n';
             return 1;
         }
@@ -85,7 +88,7 @@ int main(int argc, char* argv[])
 
     print_playlist(catalog);
 
-    // A second path writes the catalog back, the input file stays untouched.
+    // Saves the catalog to the second path.
     if (argc > 2) {
         try {
             loader.save(argv[2]);

@@ -17,8 +17,8 @@ namespace music {
 
 namespace {
 
-// Reads a number that has to fit the target type, bad or too large text is rejected.
 template <typename T>
+// Reads a number and rejects bad text.
 T read_number(const std::string& text, const std::string& kind)
 {
     try {
@@ -34,7 +34,7 @@ T read_number(const std::string& text, const std::string& kind)
     }
 }
 
-// Years use stoi, ids use stoul, so a large id is not cut to the size of int.
+// Reads a year or an id as a number.
 int read_int(const std::string& text, const std::string& kind)
 {
     try {
@@ -51,13 +51,16 @@ int read_int(const std::string& text, const std::string& kind)
 
 } // namespace
 
+// Deletes the factory.
 EntityFactory::~EntityFactory() = default;
 
+// Returns the track type name.
 std::string TrackFactory::kind() const
 {
     return "track";
 }
 
+// Builds a track from the fields.
 std::shared_ptr<Entity> TrackFactory::make(const std::vector<std::string>& fields) const
 {
     if (fields.size() != 8) {
@@ -73,11 +76,13 @@ std::shared_ptr<Entity> TrackFactory::make(const std::vector<std::string>& field
     return std::make_shared<Track>(id, fields[2], artist_id, duration, year, genre);
 }
 
+// Returns the artist type name.
 std::string ArtistFactory::kind() const
 {
     return "artist";
 }
 
+// Builds an artist from the fields.
 std::shared_ptr<Entity> ArtistFactory::make(const std::vector<std::string>& fields) const
 {
     if (fields.size() != 4) {
@@ -88,11 +93,13 @@ std::shared_ptr<Entity> ArtistFactory::make(const std::vector<std::string>& fiel
     return std::make_shared<Artist>(id, fields[2], fields[3]);
 }
 
+// Returns the album type name.
 std::string AlbumFactory::kind() const
 {
     return "album";
 }
 
+// Builds an album from the fields.
 std::shared_ptr<Entity> AlbumFactory::make(const std::vector<std::string>& fields) const
 {
     if (fields.size() != 5) {
@@ -105,11 +112,13 @@ std::shared_ptr<Entity> AlbumFactory::make(const std::vector<std::string>& field
     return std::make_shared<Album>(id, fields[2], artist_id, year);
 }
 
+// Returns the playlist type name.
 std::string PlaylistFactory::kind() const
 {
     return "playlist";
 }
 
+// Builds a playlist from the fields.
 std::shared_ptr<Entity> PlaylistFactory::make(const std::vector<std::string>& fields) const
 {
     if (fields.size() != 4) {

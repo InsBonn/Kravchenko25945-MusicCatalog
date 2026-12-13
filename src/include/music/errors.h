@@ -5,19 +5,19 @@
 
 namespace music {
 
-/// Base exception. Every error raised by the catalog library is a child of it.
+/// Base error of the catalog library.
 class CatalogError : public std::runtime_error {
 public:
     explicit CatalogError(const std::string& message);
 };
 
-/// Input data does not pass the class invariant, for example an empty title.
+/// Bad input data, for example an empty title.
 class ValidationError : public CatalogError {
 public:
     explicit ValidationError(const std::string& message);
 };
 
-/// Object with the requested id is absent in the repository.
+/// The object with this id is not found.
 class NotFoundError : public CatalogError {
 public:
     explicit NotFoundError(const std::string& message);

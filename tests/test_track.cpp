@@ -6,7 +6,7 @@
 #include "music/errors.h"
 #include "music/model/track.h"
 
-// kind is track and invalid ids fail in both constructors
+// Checks kind and bad ids.
 TEST(TrackTests, Basics)
 {
     music::Track track("Song", 1, 100, 2000);
@@ -17,21 +17,21 @@ TEST(TrackTests, Basics)
                  music::ValidationError);
 }
 
-// 0 and 86401 lie outside 1..86400, so both throw
+// Checks the length outside 1..86400.
 TEST(TrackTests, BadDuration)
 {
     EXPECT_THROW(music::Track("Zero", 1, 0, 2000), music::ValidationError);
     EXPECT_THROW(music::Track("Too long", 1, 86401, 2000), music::ValidationError);
 }
 
-// 1899 and 2101 are one step outside 1900..2100
+// Checks the year outside 1900..2100.
 TEST(TrackTests, BadYear)
 {
     EXPECT_THROW(music::Track("Old", 1, 100, 1899), music::ValidationError);
     EXPECT_THROW(music::Track("Future", 1, 100, 2101), music::ValidationError);
 }
 
-// a failed setter keeps the old value, a valid call replaces it
+// Keeps the old value on a bad setter.
 TEST(TrackTests, SettersValidateAndKeepOldValues)
 {
     music::Track track("Song", 1, 100, 2000);
@@ -113,7 +113,7 @@ TEST(TrackTests, MoveAssignKeepsFields)
     EXPECT_EQ(target.plays(), 1u);
 }
 
-// two mark_played calls give 2 plays and a copy keeps them
+// Checks the play counter and its copy.
 TEST(TrackTests, MarkPlayedIncrementsCounter)
 {
     music::Track track("Song", 1, 100, 2000);
@@ -127,7 +127,7 @@ TEST(TrackTests, MarkPlayedIncrementsCounter)
     EXPECT_EQ(copy.plays(), 2u);
 }
 
-// describe holds title, 245 s as 4:05, year 1999 and jazz
+// Checks the title, time 4:05 and year.
 TEST(TrackTests, DescribeShowsMainFields)
 {
     music::Track track("Long song", 1, 245, 1999, music::Genre::jazz);
@@ -139,7 +139,7 @@ TEST(TrackTests, DescribeShowsMainFields)
     EXPECT_NE(text.find("jazz"), std::string::npos);
 }
 
-// an unknown genre name falls back to other, case does not matter
+// Checks the other genre for a bad name.
 TEST(TrackTests, genre_names_fall_back)
 {
     EXPECT_EQ(music::Genre::other, music::genre_from_string("polka"));

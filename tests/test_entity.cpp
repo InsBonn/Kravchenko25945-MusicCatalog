@@ -10,7 +10,7 @@
 
 namespace {
 
-// Small concrete class, Entity itself cannot be created.
+// Makes a small class for the test.
 class TestEntity : public music::Entity {
 public:
     explicit TestEntity(std::string title)
@@ -36,7 +36,7 @@ public:
 
 } // namespace
 
-// titles are trimmed on build and set, blank titles are rejected
+// Trims titles on create and set.
 TEST(EntityTest, TitleRules)
 {
     TestEntity trimmed("  Morning light \t");
@@ -53,7 +53,7 @@ TEST(EntityTest, TitleRules)
     EXPECT_EQ(entity.title(), "Second");
 }
 
-// the created counter grows and loaded id 5000 stays fixed
+// Checks the counter and the new id.
 TEST(EntityTest, id_counter)
 {
     const std::size_t before = music::Entity::created();
@@ -69,7 +69,7 @@ TEST(EntityTest, id_counter)
     EXPECT_GT(fresh.id(), loaded.id());
 }
 
-// copy and move keep the id, neither counts as a new object
+// Checks the id on copy and move.
 TEST(EntityTest, CopyMoveKeepId)
 {
     TestEntity original("Song");
@@ -86,7 +86,7 @@ TEST(EntityTest, CopyMoveKeepId)
     EXPECT_EQ(moved.title(), "Song");
 }
 
-// operator<< writes exactly the text of describe()
+// Checks operator<< like describe().
 TEST(EntityTest, StreamWritesDescription)
 {
     TestEntity entity("Song");

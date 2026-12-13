@@ -13,15 +13,8 @@
 
 namespace music {
 
-/**
- * \brief Template storage for catalog objects.
- *
- * The template is defined in the header because the compiler has to generate a
- * separate version of the class for every stored type. Objects are kept by
- * shared pointer, the identifier to position map makes the search by id
- * logarithmic.
- */
 template <typename T>
+/// Template storage for catalog objects.
 class Repository {
     static_assert(std::is_base_of<Entity, T>::value,
                   "Repository can store only classes derived from Entity");
@@ -29,7 +22,7 @@ class Repository {
 public:
     using Ptr = std::shared_ptr<T>;
 
-    /// Adds an object. Null pointer or a duplicate id raises CatalogError.
+    /// Adds an object and rejects a null or duplicate.
     void add(Ptr item)
     {
         if (!item) {
@@ -43,7 +36,7 @@ public:
         try {
             index_[id] = items_.size() - 1;
         } catch (...) {
-            // The map could not grow, the vector must not keep the extra object.
+            // Removes the object if the map fails.
             items_.pop_back();
             throw;
         }
@@ -59,6 +52,7 @@ public:
         return items_[position->second];
     }
 
+    /// Removes the object by id.
     bool remove(Id id)
     {
         const typename std::map<Id, std::size_t>::const_iterator position = index_.find(id);
@@ -73,8 +67,8 @@ public:
         return true;
     }
 
-    /// Returns every object that passes the predicate.
     template <typename Predicate>
+    /// Returns every object that passes the predicate.
     std::vector<Ptr> find_all(Predicate predicate) const
     {
         std::vector<Ptr> result;
@@ -83,6 +77,7 @@ public:
     }
 
     template <typename Compare>
+    /// Returns the objects in sorted order.
     std::vector<Ptr> sorted(Compare compare) const
     {
         std::vector<Ptr> result = items_;
@@ -90,8 +85,11 @@ public:
         return result;
     }
 
+    /// Returns every stored object.
     const std::vector<Ptr>& all() const noexcept { return items_; }
+    /// Returns the number of stored objects.
     std::size_t size() const noexcept { return items_.size(); }
+    /// Checks if the storage is empty.
     bool empty() const noexcept { return items_.empty(); }
 
 private:

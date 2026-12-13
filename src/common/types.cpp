@@ -5,6 +5,7 @@
 namespace music {
 namespace {
 
+// Makes the text lower case.
 std::string lower(std::string text)
 {
     for (char& c : text) {
@@ -47,11 +48,13 @@ std::string format_duration(Duration seconds)
     return result;
 }
 
+// Returns the genre name.
 std::string to_string(Genre genre)
 {
     return genre_names[static_cast<int>(genre)];
 }
 
+// Reads the genre name.
 Genre genre_from_string(const std::string& text)
 {
     const std::string name = lower(text);

@@ -13,6 +13,7 @@
 
 namespace music {
 
+// Creates an artist and stores it.
 std::shared_ptr<Artist> Catalog::add_artist(const std::string& name,
                                            const std::string& country)
 {
@@ -21,6 +22,7 @@ std::shared_ptr<Artist> Catalog::add_artist(const std::string& name,
     return artist;
 }
 
+// Creates a track after the artist check.
 std::shared_ptr<Track> Catalog::add_track(const std::string& title, Id artist_id,
                                           Duration duration, unsigned year, Genre genre)
 {
@@ -33,6 +35,7 @@ std::shared_ptr<Track> Catalog::add_track(const std::string& title, Id artist_id
     return track;
 }
 
+// Creates an album after the artist check.
 std::shared_ptr<Album> Catalog::add_album(const std::string& title, Id artist_id,
                                           unsigned year)
 {
@@ -44,6 +47,7 @@ std::shared_ptr<Album> Catalog::add_album(const std::string& title, Id artist_id
     return album;
 }
 
+// Creates a playlist and stores it.
 std::shared_ptr<Playlist> Catalog::add_playlist(const std::string& title, Id owner_id)
 {
     std::shared_ptr<Playlist> playlist = std::make_shared<Playlist>(title, owner_id);
@@ -51,7 +55,7 @@ std::shared_ptr<Playlist> Catalog::add_playlist(const std::string& title, Id own
     return playlist;
 }
 
-// The file gives only base pointers, the cast tells which storage the object belongs to.
+// Sends the object to the right store.
 void Catalog::add_entity(std::shared_ptr<Entity> entity)
 {
     if (std::shared_ptr<Track> track = std::dynamic_pointer_cast<Track>(entity)) {
@@ -73,6 +77,7 @@ void Catalog::add_entity(std::shared_ptr<Entity> entity)
     throw CatalogError("unknown entity type");
 }
 
+// Finds the tracks of one artist.
 std::vector<std::shared_ptr<Track>> Catalog::tracks_by_artist(Id artist_id) const
 {
     return tracks_.find_all([artist_id](const std::shared_ptr<Track>& track) {
@@ -80,6 +85,7 @@ std::vector<std::shared_ptr<Track>> Catalog::tracks_by_artist(Id artist_id) cons
     });
 }
 
+// Finds the tracks longer than a limit.
 std::vector<std::shared_ptr<Track>> Catalog::tracks_longer_than(Duration limit) const
 {
     return tracks_.find_all([limit](const std::shared_ptr<Track>& track) {
@@ -87,6 +93,7 @@ std::vector<std::shared_ptr<Track>> Catalog::tracks_longer_than(Duration limit) 
     });
 }
 
+// Sorts the tracks by title.
 std::vector<std::shared_ptr<Track>> Catalog::tracks_sorted_by_title() const
 {
     return tracks_.sorted([](const std::shared_ptr<Track>& lhs,
@@ -95,6 +102,7 @@ std::vector<std::shared_ptr<Track>> Catalog::tracks_sorted_by_title() const
     });
 }
 
+// Counts the tracks of one genre.
 std::size_t Catalog::count_by_genre(Genre genre) const
 {
     const std::vector<std::shared_ptr<Track>>& all = tracks_.all();
@@ -105,6 +113,7 @@ std::size_t Catalog::count_by_genre(Genre genre) const
     return static_cast<std::size_t>(count);
 }
 
+// Builds the catalog report.
 std::string Catalog::report() const
 {
     const std::vector<std::shared_ptr<Track>>& all = tracks_.all();

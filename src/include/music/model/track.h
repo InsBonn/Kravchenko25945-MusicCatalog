@@ -23,6 +23,7 @@ public:
     Track& operator=(Track&& other) noexcept;
 
     Id artist_id() const noexcept;
+    /// Returns the track length.
     Duration duration() const noexcept { return duration_; }
     unsigned year() const noexcept;
     Genre genre() const noexcept;
@@ -30,7 +31,7 @@ public:
     /// Sets the track length after the range check.
     void set_duration(Duration duration);
 
-    /// Year must be in the range 1900..2100.
+    /// Sets the release year after the range check.
     void set_year(unsigned year);
 
     unsigned plays() const noexcept;
@@ -52,7 +53,7 @@ private:
     unsigned plays_{0};
 };
 
-/// Counts one playback of the track, used by the playlist window.
+/// Counts one playback of the track.
 void mark_played(Track& track);
 
 } // namespace music

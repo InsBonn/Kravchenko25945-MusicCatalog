@@ -7,7 +7,7 @@
 #include "music/model/album.h"
 #include "music/model/track.h"
 
-// duration is the sum 245 + 100 = 345 and a duplicate adds once
+// Checks the total length and the duplicate skip.
 TEST(AlbumTests, total_duration_is_sum_of_tracks)
 {
     music::Album album("Collection", 1, 2005);
@@ -32,7 +32,7 @@ TEST(AlbumTests, total_duration_is_sum_of_tracks)
     EXPECT_EQ(dup.total_duration(), 150u);
 }
 
-// a second track with id 10 is skipped, the first one wins
+// Skips the second track with the same id.
 TEST(AlbumTests, DuplicateTrackIdIsIgnored)
 {
     music::Album album("Collection", 1, 2005);
@@ -49,7 +49,7 @@ TEST(AlbumTests, DuplicateTrackIdIsIgnored)
     EXPECT_EQ(album.total_duration(), 200u);
 }
 
-// a null pointer is rejected and the album stays empty
+// Rejects the null pointer.
 TEST(AlbumTests, null_track_is_rejected)
 {
     music::Album album("Collection", 1, 2005);
@@ -57,18 +57,18 @@ TEST(AlbumTests, null_track_is_rejected)
     EXPECT_EQ(album.size(), 0u);
 }
 
-// years 1899 and 2101 and a missing artist are rejected on build
+// Checks bad years and a bad artist.
 TEST(AlbumTests, ConstructionChecks)
 {
     EXPECT_THROW(music::Album("Bad year", 1, 1899), music::ValidationError);
     EXPECT_THROW(music::Album("Bad year", 1, 2101), music::ValidationError);
     EXPECT_THROW(music::Album("No artist", music::invalid_id, 2000), music::ValidationError);
 
-    // the loader builds albums with an id, the same checks apply there
+    // Checks the same rules for the loader.
     EXPECT_THROW(music::Album(9, "No artist", music::invalid_id, 2000), music::ValidationError);
 }
 
-// describe shows 100 s as 1:40 and adds the count at two tracks
+// Checks describe and the track count.
 TEST(AlbumTests, KindAndDescribe)
 {
     music::Album album("Collection", 1, 2005);

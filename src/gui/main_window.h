@@ -12,6 +12,7 @@ class QLabel;
 class QLineEdit;
 class QListWidget;
 
+/// Main window of the music catalog.
 class MainWindow : public QMainWindow {
     Q_OBJECT
 

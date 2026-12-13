@@ -13,17 +13,15 @@
 
 namespace music {
 
-/**
- * \brief Keeps all catalog data and answers the queries used by the program.
- *
- * The class holds four repositories. Copying is forbidden because the catalog
- * owns its data and must stay a single object.
- */
+/// Keeps all catalog data and answers the queries.
 class Catalog {
 public:
+    /// Creates an empty catalog.
     Catalog() = default;
 
+    /// Copying is forbidden.
     Catalog(const Catalog&) = delete;
+    /// Assignment is forbidden.
     Catalog& operator=(const Catalog&) = delete;
 
     Repository<Track>& tracks() { return tracks_; }
@@ -34,7 +32,7 @@ public:
     /// Creates an artist and stores it.
     std::shared_ptr<Artist> add_artist(const std::string& name, const std::string& country);
 
-    /// Creates a track and stores it. The artist must already exist, otherwise NotFoundError.
+    /// Creates a track after the artist check.
     std::shared_ptr<Track> add_track(const std::string& title, Id artist_id, Duration duration,
                                      unsigned year, Genre genre = Genre::other);
 

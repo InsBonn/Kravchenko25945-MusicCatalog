@@ -18,7 +18,7 @@ protected:
     music::Track second{"Second", 1, 45, 2002};
 };
 
-// duration is the sum 120 + 45 = 165 for tracks and manual items
+// Checks the length sum of tracks and items.
 TEST_F(PlaylistItemsTest, total_duration_is_sum_of_items)
 {
     EXPECT_EQ(playlist.total_duration(), 0u);
@@ -34,7 +34,7 @@ TEST_F(PlaylistItemsTest, total_duration_is_sum_of_items)
     EXPECT_EQ(manual.total_duration(), 30u);
 }
 
-// a repeated track and a manual item with the same id are skipped
+// Skips a second track and item with the same id.
 TEST_F(PlaylistItemsTest, DuplicateTrackIdIsIgnored)
 {
     playlist.add_item(first);
@@ -53,7 +53,7 @@ TEST_F(PlaylistItemsTest, DuplicateTrackIdIsIgnored)
     EXPECT_EQ(playlist.items().front().duration, 120u);
 }
 
-// remove deletes once and the second call returns false
+// Checks remove and the second call.
 TEST_F(PlaylistItemsTest, RemoveItem)
 {
     add_both();
@@ -65,7 +65,7 @@ TEST_F(PlaylistItemsTest, RemoveItem)
     EXPECT_EQ(playlist.total_duration(), 45u);
 }
 
-// describe holds the title and the total 165 s as 2:45
+// Checks the title and the time 2:45.
 TEST_F(PlaylistItemsTest, DescribeShowsSummary)
 {
     add_both();
@@ -75,5 +75,5 @@ TEST_F(PlaylistItemsTest, DescribeShowsSummary)
     EXPECT_NE(text.find("2:45"), std::string::npos);
 }
 
-// kind reports playlist for a playlist object
+// Checks kind for a playlist.
 TEST_F(PlaylistItemsTest, KindIsPlaylist) { EXPECT_EQ("playlist", playlist.kind()); }

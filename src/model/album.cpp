@@ -10,6 +10,7 @@ namespace music {
 
 namespace {
 
+// Checks the album year.
 void check_year(unsigned year)
 {
     if (year < 1900 || year > 2100) {
@@ -19,6 +20,7 @@ void check_year(unsigned year)
 
 } // namespace
 
+// Creates an album with a new id.
 Album::Album(std::string title, Id artist_id, unsigned year)
     : Entity(std::move(title))
     , artist_id_(artist_id)
@@ -30,6 +32,7 @@ Album::Album(std::string title, Id artist_id, unsigned year)
     check_year(year_);
 }
 
+// Creates an album with a saved id.
 Album::Album(Id id, std::string title, Id artist_id, unsigned year)
     : Entity(id, std::move(title))
     , artist_id_(artist_id)
@@ -41,16 +44,19 @@ Album::Album(Id id, std::string title, Id artist_id, unsigned year)
     check_year(year_);
 }
 
+// Returns the artist id.
 Id Album::artist_id() const noexcept
 {
     return artist_id_;
 }
 
+// Returns the album year.
 unsigned Album::year() const noexcept
 {
     return year_;
 }
 
+// Adds a track when it is new.
 void Album::add_track(std::shared_ptr<Track> track)
 {
     if (!track) {
@@ -69,11 +75,13 @@ void Album::add_track(std::shared_ptr<Track> track)
     tracks_.push_back(std::move(track));
 }
 
+// Returns all album tracks.
 const std::vector<std::shared_ptr<Track>>& Album::tracks() const noexcept
 {
     return tracks_;
 }
 
+// Sums the track lengths.
 Duration Album::total_duration() const
 {
     return std::accumulate(tracks_.begin(), tracks_.end(), Duration{0},
@@ -82,11 +90,13 @@ Duration Album::total_duration() const
                            });
 }
 
+// Returns the album type name.
 std::string Album::kind() const
 {
     return "album";
 }
 
+// Builds the album description.
 std::string Album::describe() const
 {
     const std::string label = tracks_.size() == 1 ? " track, " : " tracks, ";

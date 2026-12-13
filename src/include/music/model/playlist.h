@@ -10,32 +10,26 @@
 
 namespace music {
 
-/// One position of the playlist. The playlist owns these objects.
+/// One item of the playlist.
 struct PlaylistItem {
     Id track_id{invalid_id};
     std::string title;
     Duration duration{0};
 };
 
-/**
- * \brief Playlist composed of its items.
- *
- * The playlist owns the items by value, so the class is a composition: when the
- * playlist is deleted, its items are deleted with it. The title and the
- * duration are copied from the track, so the playlist stays readable even if
- * the track is removed from the catalog later.
- */
+/// Playlist made of its items.
 class Playlist final : public Entity {
 public:
     Playlist(std::string title, Id owner_id);
     Playlist(Id id, std::string title, Id owner_id);
 
+    /// Returns the owner id.
     Id owner_id() const noexcept { return owner_id_; }
 
     /// Copies the track data into a new item.
     void add_item(const Track& track);
 
-    /// Adds an item from already known data (second overload of the method).
+    /// Adds an item from the given data.
     void add_item(Id track_id, const std::string& title, Duration duration);
 
     bool remove_item(Id track_id);

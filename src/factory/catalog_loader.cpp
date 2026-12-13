@@ -19,6 +19,7 @@ namespace music {
 
 namespace {
 
+// Splits a line into fields.
 std::vector<std::string> split_fields(const std::string& line)
 {
     std::vector<std::string> fields;
@@ -34,14 +35,14 @@ std::vector<std::string> split_fields(const std::string& line)
     }
 }
 
-/// One saved playlist line: the playlist and the item copied into it.
+/// One saved playlist link with its item.
 struct PlaylistLink {
     Id playlist;
     PlaylistItem item;
 };
 
-/// Reads a non-negative number that fits the target type, bad text becomes a validation error.
 template <typename T>
+/// Reads a number and rejects bad text.
 T read_number(const std::string& text, const std::string& what)
 {
     try {
@@ -59,10 +60,12 @@ T read_number(const std::string& text, const std::string& what)
 
 } // namespace
 
+// Keeps the catalog that will be filled.
 CatalogLoader::CatalogLoader(Catalog& catalog) : catalog_(catalog)
 {
 }
 
+// Reads the file and adds the objects.
 void CatalogLoader::load(const std::string& path)
 {
     std::ifstream input(path);
@@ -81,7 +84,7 @@ void CatalogLoader::load(const std::string& path)
     std::vector<PlaylistLink> playlist_links;
     while (std::getline(input, line)) {
         ++number;
-        // Windows files end lines with '\r\n', the extra byte would break the last field.
+        // Removes '\r' from Windows lines.
         if (!line.empty() && line.back() == '\r') {
             line.pop_back();
         }
@@ -123,7 +126,7 @@ void CatalogLoader::load(const std::string& path)
                                   type + "'");
         }
 
-        // The factory does not see the play counter, so it is restored here.
+        // Restores the track play count.
         if (Track* track = dynamic_cast<Track*>(entity.get())) {
             track->plays_ = read_number<unsigned>(fields[7], "track");
         }
@@ -148,7 +151,7 @@ void CatalogLoader::load(const std::string& path)
         }
     }
 
-    // Links are applied after the whole file is read, the owner may come later.
+    // Applies the links after the file read.
     for (const std::pair<Id, Id>& link : album_links) {
         const std::shared_ptr<Album> album = catalog_.albums().find(link.first);
         if (!album) {
@@ -172,6 +175,7 @@ void CatalogLoader::load(const std::string& path)
     }
 }
 
+// Writes the catalog into the file.
 void CatalogLoader::save(const std::string& path) const
 {
     std::ofstream output(path);

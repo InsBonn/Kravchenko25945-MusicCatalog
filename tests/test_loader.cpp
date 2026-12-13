@@ -33,7 +33,7 @@ protected:
     std::string path_;
 };
 
-// save and load keep sizes, fields, genre and 3 plays
+// Checks save and load of all fields.
 TEST_F(LoaderTest, SaveAndLoadRoundTrip)
 {
     music::Catalog source;
@@ -79,7 +79,7 @@ TEST_F(LoaderTest, SaveAndLoadRoundTrip)
     EXPECT_EQ(3u, loaded_money->plays());
 }
 
-// loading a path that does not exist throws CatalogError
+// Checks the error for a bad path.
 TEST_F(LoaderTest, MissingFileThrows)
 {
     music::Catalog catalog;
@@ -87,7 +87,7 @@ TEST_F(LoaderTest, MissingFileThrows)
     EXPECT_THROW(loader.load(path_ + ".absent"), music::CatalogError);
 }
 
-// a track id that is not a number is rejected while loading
+// Rejects a bad track id on load.
 TEST_F(LoaderTest, BadLineThrows)
 {
     {
@@ -101,7 +101,7 @@ TEST_F(LoaderTest, BadLineThrows)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// the unknown record type gadget is rejected
+// Rejects the unknown type 'gadget'.
 TEST_F(LoaderTest, UnknownTypeThrows)
 {
     {
@@ -114,7 +114,7 @@ TEST_F(LoaderTest, UnknownTypeThrows)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// # comments and blank lines are skipped, artist 7 is kept
+// Skips comments and empty lines.
 TEST_F(LoaderTest, CommentsAndEmptyLinesAreSkipped)
 {
     {
@@ -135,12 +135,12 @@ TEST_F(LoaderTest, CommentsAndEmptyLinesAreSkipped)
     EXPECT_EQ("Queen", artist->title());
 }
 
-// the \r of a Windows line ending never enters a field
+// Deletes '\r' from Windows lines.
 TEST_F(LoaderTest, CrLfEndingsAreAccepted)
 {
     {
         std::ofstream output(path_);
-        // Windows editors leave \r behind, it must not end up in a field.
+        // Keeps '\r' out of fields.
         output << "artist;7;Queen;UK\r\n";
     }
 
@@ -152,7 +152,7 @@ TEST_F(LoaderTest, CrLfEndingsAreAccepted)
     EXPECT_EQ("Queen", catalog.artists().find(7)->title());
 }
 
-// album tracks and playlist items keep their links after save
+// Checks the links after save.
 TEST_F(LoaderTest, PlaylistItemsAndAlbumTracksSurviveSave)
 {
     music::Catalog source;
@@ -187,7 +187,7 @@ TEST_F(LoaderTest, PlaylistItemsAndAlbumTracksSurviveSave)
     EXPECT_EQ(200u, loaded_playlist->total_duration());
 }
 
-// an item line with only the fields 9, 3 is rejected
+// Rejects the item line with two fields.
 TEST_F(LoaderTest, ShortLinkLineIsRejected)
 {
     {
@@ -201,7 +201,7 @@ TEST_F(LoaderTest, ShortLinkLineIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// "many" and "12x" both fail the play counter parse
+// Rejects a bad play counter.
 TEST_F(LoaderTest, play_counter_must_be_a_number)
 {
     {
@@ -227,7 +227,7 @@ TEST_F(LoaderTest, play_counter_must_be_a_number)
     }
 }
 
-// saving into a directory that does not exist throws
+// Checks the error for a bad folder.
 TEST_F(LoaderTest, SaveToBadPathIsRejected)
 {
     music::Catalog catalog;
@@ -239,7 +239,7 @@ TEST_F(LoaderTest, SaveToBadPathIsRejected)
     EXPECT_THROW(loader.save(bad_path), music::CatalogError);
 }
 
-// 4294967296 is 2^32 and overflows a 32 bit Id
+// Checks the 32-bit Id overflow.
 TEST_F(LoaderTest, OverflowingIdIsRejected)
 {
     {
@@ -253,7 +253,7 @@ TEST_F(LoaderTest, OverflowingIdIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// id 0 is invalid_id, so the artist line is refused
+// Rejects the zero artist id.
 TEST_F(LoaderTest, ZeroIdIsRejected)
 {
     {
@@ -266,7 +266,7 @@ TEST_F(LoaderTest, ZeroIdIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// an item line with one field too many is rejected
+// Rejects the item line with an extra field.
 TEST_F(LoaderTest, ExtraFieldInItemIsRejected)
 {
     {
@@ -280,7 +280,7 @@ TEST_F(LoaderTest, ExtraFieldInItemIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// a track or album pointing at artist 999 is rejected
+// Rejects a track or album with a bad artist.
 TEST_F(LoaderTest, dangling_artist_references)
 {
     {
@@ -304,7 +304,7 @@ TEST_F(LoaderTest, dangling_artist_references)
     }
 }
 
-// a playlist item whose playlist 99 is missing is rejected
+// Rejects a playlist item with no playlist.
 TEST_F(LoaderTest, DanglingPlaylistLinkIsRejected)
 {
     {
@@ -317,7 +317,7 @@ TEST_F(LoaderTest, DanglingPlaylistLinkIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// an albumtrack line for album 99 with no album is rejected
+// Rejects an albumtrack line with no album.
 TEST_F(LoaderTest, MissingAlbumInLinkIsRejected)
 {
     {
@@ -331,7 +331,7 @@ TEST_F(LoaderTest, MissingAlbumInLinkIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// an albumtrack line pointing at missing track 77 is rejected
+// Rejects an albumtrack line with no track.
 TEST_F(LoaderTest, MissingTrackInLinkIsRejected)
 {
     {
@@ -346,7 +346,7 @@ TEST_F(LoaderTest, MissingTrackInLinkIsRejected)
     EXPECT_THROW(loader.load(path_), music::CatalogError);
 }
 
-// every factory checks the field count of its own record
+// Checks the field count in each factory.
 TEST(FactoryTest, FieldCountIsChecked)
 {
     music::TrackFactory track_factory;
@@ -366,7 +366,7 @@ TEST(FactoryTest, FieldCountIsChecked)
     EXPECT_THROW(playlist_factory.make({"playlist", "1", "Name"}), music::ValidationError);
 }
 
-// abc and 1x are not numbers, so both are rejected
+// Rejects bad values abc and 1x.
 TEST(FactoryTest, BadNumberIsRejected)
 {
     music::TrackFactory track_factory;
@@ -377,7 +377,7 @@ TEST(FactoryTest, BadNumberIsRejected)
     EXPECT_THROW(artist_factory.make({"artist", "1x", "Name", "UK"}), music::ValidationError);
 }
 
-// 12x, 19x5 and -5 are only partly numeric and fail
+// Rejects bad number text.
 TEST(FactoryTest, PartialNumberIsRejected)
 {
     music::TrackFactory track_factory;

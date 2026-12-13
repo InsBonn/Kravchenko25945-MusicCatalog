@@ -45,7 +45,7 @@ protected:
     std::shared_ptr<music::Artist> second_;
 };
 
-// add_track stores the track with artist, genre and a report
+// Checks the track, artist and genre.
 TEST_F(CatalogTest, AddTrackStoresObject)
 {
     const std::shared_ptr<music::Track> track =
@@ -59,7 +59,7 @@ TEST_F(CatalogTest, AddTrackStoresObject)
     EXPECT_FALSE(catalog_.report().empty());
 }
 
-// unknown artist ids and a foreign entity are rejected
+// Rejects bad artist ids and other objects.
 TEST_F(CatalogTest, AddRejectsUnknownThings)
 {
     EXPECT_THROW(catalog_.add_track("Song", music::invalid_id, 200, 2001),
@@ -72,7 +72,7 @@ TEST_F(CatalogTest, AddRejectsUnknownThings)
                  music::CatalogError);
 }
 
-// artist lookup keeps order, longer_than 150 returns two tracks
+// Checks the artist order and the length.
 TEST_F(CatalogTest, tracks_by_artist_and_length)
 {
     const std::shared_ptr<music::Track> one = catalog_.add_track("One", first_->id(), 100, 2000);
@@ -103,7 +103,7 @@ TEST_F(CatalogTest, tracks_by_artist_and_length)
     EXPECT_TRUE(catalog_.tracks_longer_than(1000).empty());
 }
 
-// titles sort Alpha, Mid, Zoo and genre counts are 2, 1, 0
+// Checks the title order and genre counts.
 TEST_F(CatalogTest, sorted_titles_and_genre_counts)
 {
     catalog_.add_track("Zoo", first_->id(), 100, 2000);
@@ -125,7 +125,7 @@ TEST_F(CatalogTest, sorted_titles_and_genre_counts)
     EXPECT_EQ(0u, catalog_.count_by_genre(music::Genre::pop));
 }
 
-// playlist duration is the sum 120 + 80 = 200
+// Checks the playlist length sum.
 TEST_F(CatalogTest, PlaylistDuration)
 {
     const std::shared_ptr<music::Track> first_track =
@@ -140,7 +140,7 @@ TEST_F(CatalogTest, PlaylistDuration)
     EXPECT_EQ(200u, playlist->total_duration());
 }
 
-// add_entity routes ids 900001..900004 to the four stores
+// Checks the id in each storage.
 TEST_F(CatalogTest, AddEntityDispatchesByType)
 {
     catalog_.add_entity(std::make_shared<music::Artist>(900001, "Loaded artist", "Poland"));

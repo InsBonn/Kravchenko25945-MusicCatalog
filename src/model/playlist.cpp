@@ -6,24 +6,27 @@
 
 namespace music {
 
+// Creates a playlist with a new id.
 Playlist::Playlist(std::string title, Id owner_id)
     : Entity(std::move(title))
     , owner_id_(owner_id)
 {
 }
 
+// Creates a playlist with a saved id.
 Playlist::Playlist(Id id, std::string title, Id owner_id)
     : Entity(id, std::move(title))
     , owner_id_(owner_id)
 {
 }
 
-// Only the id, the title and the length are taken, the item is a frozen copy of the track.
+// Copies the id, title and length from the track.
 void Playlist::add_item(const Track& track)
 {
     add_item(track.id(), track.title(), track.duration());
 }
 
+// Adds one item when the track is new.
 void Playlist::add_item(Id track_id, const std::string& title, Duration duration)
 {
     const bool known = std::any_of(items_.begin(), items_.end(),
@@ -37,6 +40,7 @@ void Playlist::add_item(Id track_id, const std::string& title, Duration duration
     items_.push_back(PlaylistItem{track_id, title, duration});
 }
 
+// Removes the item with this track id.
 bool Playlist::remove_item(Id track_id)
 {
     std::vector<PlaylistItem>::iterator found = std::find_if(items_.begin(), items_.end(),
@@ -51,16 +55,19 @@ bool Playlist::remove_item(Id track_id)
     return true;
 }
 
+// Returns all playlist items.
 const std::vector<PlaylistItem>& Playlist::items() const noexcept
 {
     return items_;
 }
 
+// Counts the playlist items.
 std::size_t Playlist::size() const noexcept
 {
     return items_.size();
 }
 
+// Sums the item lengths.
 Duration Playlist::total_duration() const
 {
     return std::accumulate(items_.begin(), items_.end(), Duration{0},
@@ -69,11 +76,13 @@ Duration Playlist::total_duration() const
                            });
 }
 
+// Returns the playlist type name.
 std::string Playlist::kind() const
 {
     return "playlist";
 }
 
+// Builds the playlist description.
 std::string Playlist::describe() const
 {
     const std::string label = items_.size() == 1 ? " item, " : " items, ";

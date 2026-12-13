@@ -30,6 +30,7 @@ const char* const data_file = "catalog.txt";
 
 } // namespace
 
+// Creates the window and its widgets.
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 {
     setWindowTitle("Music Catalog");
@@ -37,7 +38,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
 
     QWidget* central = new QWidget(this);
 
-    // top row: text filter and genre filter
+    // Puts the text and genre filters on top.
     filterEdit_ = new QLineEdit(central);
     filterEdit_->setPlaceholderText("Part of the title or the artist");
 
@@ -56,7 +57,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
     filterRow->addWidget(new QLabel("Genre:", central));
     filterRow->addWidget(genreBox_);
 
-    // buttons for the two lists
+    // Makes the buttons for the two lists.
     QPushButton* addButton = new QPushButton("Add track", central);
     QPushButton* newPlaylistButton = new QPushButton("Add playlist", central);
     QPushButton* dropPlaylistButton = new QPushButton("Delete playlist", central);
@@ -75,14 +76,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
     buttonRow->addWidget(playButton);
     buttonRow->addStretch();
 
-    // left side: every track of the catalog
+    // Shows all tracks on the left.
     trackList_ = new QListWidget(central);
 
     QVBoxLayout* leftColumn = new QVBoxLayout;
     leftColumn->addWidget(new QLabel("Tracks", central));
     leftColumn->addWidget(trackList_);
 
-    // right side: playlists and the items of the selected playlist
+    // Shows the playlists and their items.
     playlistBox_ = new QComboBox(central);
     playlistItems_ = new QListWidget(central);
     durationLabel_ = new QLabel(central);
@@ -103,7 +104,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
     mainLayout->addLayout(listRow);
     setCentralWidget(central);
 
-    // status bar keeps the track counter and the plays of the selected track
+    // Shows the track total and the play count.
     countLabel_ = new QLabel(this);
     playsLabel_ = new QLabel(this);
     statusBar()->addPermanentWidget(countLabel_);
@@ -130,6 +131,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent)
     updatePlays();
 }
 
+// Opens the saved catalog or makes demo data.
 void MainWindow::openCatalog()
 {
     if (!std::filesystem::exists(data_file)) {
@@ -146,6 +148,7 @@ void MainWindow::openCatalog()
     }
 }
 
+// Saves the catalog before closing.
 void MainWindow::closeEvent(QCloseEvent* event)
 {
     try {
@@ -158,12 +161,13 @@ void MainWindow::closeEvent(QCloseEvent* event)
     QMainWindow::closeEvent(event);
 }
 
+// Fills the catalog with demo data.
 void MainWindow::fillDemoData()
 {
     std::shared_ptr<music::Artist> queen = catalog_.add_artist("Queen", "UK");
     std::shared_ptr<music::Artist> daft = catalog_.add_artist("Daft Punk", "France");
 
-    // a curator is both an artist and a user, the catalog keeps it as an artist
+    // Keeps the curator in the catalog as an artist.
     std::shared_ptr<music::Curator> curator =
         std::make_shared<music::Curator>("Anna Kowalska", "Poland", "akowalska");
     catalog_.add_entity(curator);
@@ -191,12 +195,13 @@ void MainWindow::fillDemoData()
     mix->add_item(*lucky);
 }
 
+// Shows the tracks that pass the filter.
 void MainWindow::refreshTracks()
 {
     trackList_->clear();
 
     const QString text = filterEdit_->text().trimmed().toLower();
-    const int wanted = genreBox_->currentData().toInt(); // -1 means any genre
+    const int wanted = genreBox_->currentData().toInt(); // Means any genre.
 
     for (const std::shared_ptr<music::Track>& track : catalog_.tracks().all()) {
         if (wanted >= 0 && static_cast<int>(track->genre()) != wanted) {
@@ -228,6 +233,7 @@ void MainWindow::refreshTracks()
     updateCount();
 }
 
+// Shows the playlist names.
 void MainWindow::refreshPlaylists()
 {
     playlistBox_->blockSignals(true);
@@ -240,6 +246,7 @@ void MainWindow::refreshPlaylists()
     refreshPlaylistItems();
 }
 
+// Shows the items of the current playlist.
 void MainWindow::refreshPlaylistItems()
 {
     playlistItems_->clear();
@@ -260,6 +267,7 @@ void MainWindow::refreshPlaylistItems()
         "Total: " + QString::fromStdString(music::format_duration(playlist->total_duration())));
 }
 
+// Shows the track count.
 void MainWindow::updateCount()
 {
     countLabel_->setText(QString("Tracks: %1 of %2")
@@ -267,6 +275,7 @@ void MainWindow::updateCount()
                              .arg(static_cast<int>(catalog_.tracks().size())));
 }
 
+// Shows the play count of the track.
 void MainWindow::updatePlays()
 {
     const std::shared_ptr<music::Track> track = selectedTrack();
@@ -277,6 +286,7 @@ void MainWindow::updatePlays()
     playsLabel_->setText(QString("Plays: %1").arg(track->plays()));
 }
 
+// Finds the selected track.
 std::shared_ptr<music::Track> MainWindow::selectedTrack()
 {
     const QListWidgetItem* item = trackList_->currentItem();
@@ -286,6 +296,7 @@ std::shared_ptr<music::Track> MainWindow::selectedTrack()
     return catalog_.tracks().find(item->data(Qt::UserRole).toUInt());
 }
 
+// Finds the selected playlist.
 std::shared_ptr<music::Playlist> MainWindow::selectedPlaylist()
 {
     if (playlistBox_->count() == 0 || playlistBox_->currentIndex() < 0) {
@@ -294,6 +305,7 @@ std::shared_ptr<music::Playlist> MainWindow::selectedPlaylist()
     return catalog_.playlists().find(playlistBox_->currentData().toUInt());
 }
 
+// Asks for a new track and adds it.
 void MainWindow::addTrack()
 {
     bool ok = false;
@@ -444,6 +456,7 @@ void MainWindow::addToPlaylist()
     refreshPlaylistItems();
 }
 
+// Removes the selected item from the playlist.
 void MainWindow::removeFromPlaylist()
 {
     const std::shared_ptr<music::Playlist> playlist = selectedPlaylist();
@@ -463,6 +476,7 @@ void MainWindow::removeFromPlaylist()
     refreshPlaylistItems();
 }
 
+// Deletes the selected track.
 void MainWindow::deleteTrack()
 {
     const std::shared_ptr<music::Track> track = selectedTrack();
@@ -476,6 +490,7 @@ void MainWindow::deleteTrack()
     updatePlays();
 }
 
+// Counts one playback of the selected track.
 void MainWindow::playSelected()
 {
     const std::shared_ptr<music::Track> track = selectedTrack();

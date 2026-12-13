@@ -21,7 +21,7 @@ std::shared_ptr<music::Artist> make_artist(music::Id id, const std::string& name
 
 } // namespace
 
-// add stores artists and find returns them by id
+// Checks add and find by id.
 TEST(RepositoryTests, AddAndFind)
 {
     music::Repository<music::Artist> repo;
@@ -35,7 +35,7 @@ TEST(RepositoryTests, AddAndFind)
     EXPECT_EQ(2u, repo.size());
 }
 
-// null pointers and a duplicated id 5 are rejected
+// Rejects null pointers and a double id.
 TEST(RepositoryTests, AddRejectsNullAndDuplicates)
 {
     music::Repository<music::Track> tracks;
@@ -50,7 +50,7 @@ TEST(RepositoryTests, AddRejectsNullAndDuplicates)
     EXPECT_EQ("First", repo.find(5)->title());
 }
 
-// find of 42 and 7 returns nothing, the size starts at zero
+// Checks an empty find and the start size.
 TEST(RepositoryTests, find_missing_and_size)
 {
     music::Repository<music::Artist> repo;
@@ -65,7 +65,7 @@ TEST(RepositoryTests, find_missing_and_size)
     EXPECT_EQ(1u, repo.size());
 }
 
-// find_all keeps the UK artists and the playlists owned by 1
+// Checks find_all for artists and playlists.
 TEST(RepositoryTests, FindAllWithLambda)
 {
     music::Repository<music::Artist> repo;
@@ -92,7 +92,7 @@ TEST(RepositoryTests, FindAllWithLambda)
     EXPECT_EQ(1u, found.size());
 }
 
-// sorted orders Adams, Brown, Clark using the given lambda
+// Checks the sort with a lambda.
 TEST(RepositoryTests, SortedWithLambda)
 {
     music::Repository<music::Artist> repo;
@@ -111,7 +111,7 @@ TEST(RepositoryTests, SortedWithLambda)
     EXPECT_EQ("Clark", ordered[2]->title());
 }
 
-// remove succeeds once and the second call reports false
+// Checks remove and the second call.
 TEST(RepositoryTests, Remove)
 {
     music::Repository<music::Artist> single;
@@ -121,7 +121,7 @@ TEST(RepositoryTests, Remove)
     EXPECT_EQ(nullptr, single.find(1));
     EXPECT_TRUE(single.empty());
 
-    // The second call finds nothing and reports it without throwing.
+    // Checks the second call and no throw.
     EXPECT_FALSE(single.remove(1));
 
     music::Repository<music::Artist> repo;
