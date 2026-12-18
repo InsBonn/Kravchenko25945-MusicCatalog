@@ -11,6 +11,8 @@ Qt5, которое собирается отдельно и не мешает �
 если пакета в системе не окажется, CMake скачает его сам при конфигурации. Окно
 дополнительно просит Qt5 Widgets.
 
+### Linux и macOS
+
 ```sh
 cmake -S . -B build
 cmake --build build -j
@@ -20,6 +22,43 @@ cmake --build build -j
 ./build/src/music_app docs/data/sample_catalog.txt out.txt   # чтение и запись
 ./build/src/gui/music_gui                    # окно
 ```
+
+### Windows (MSVC)
+
+Нужны Visual Studio Build Tools (или Visual Studio) с рабочей нагрузкой
+«Разработка классических приложений на C++». Из «Developer PowerShell for VS»
+
+Для окна нужен Qt5, собранный под MSVC, например `C:\Qt\5.15.2\msvc2019_64`
+
+Важно: путь и к проекту, и к каталогу сборки должен быть без кириллицы
+
+Из PowerShell в корне проекта:
+
+```powershell
+cmake -S . -B build -DCMAKE_PREFIX_PATH="C:/Qt/5.15.2/msvc2019_64"
+cmake --build build -j
+```
+
+`CMAKE_PREFIX_PATH` указывает, где установлен Qt5; если он лежит в другом месте,
+подставьте свой путь. Без Qt консольная программа и тесты всё равно соберутся,
+а окно будет пропущено с предупреждением `Qt5 Widgets not found`.
+
+```powershell
+.\build\src\Debug\music_app.exe                        # демо-данные
+.\build\src\Debug\music_app.exe docs\data\sample_catalog.txt
+.\build\src\Debug\music_app.exe docs\data\sample_catalog.txt out.txt   # чтение и запись
+```
+
+Окно (собирается, когда найден Qt5). Перед первым запуском разложите DLL Qt рядом
+с exe:
+
+```powershell
+& "C:\Qt\5.15.2\msvc2019_64\bin\windeployqt.exe" ".\build\src\gui\Debug\music_gui.exe"
+.\build\src\gui\Debug\music_gui.exe
+```
+
+Для Release-сборки: `cmake --build build --config Release -j`, тогда exe появятся в
+`build\src\Release\` и `build\src\gui\Release\`.
 
 Окно хранит каталог в файле `catalog.txt` рядом с исполняемым файлом: при старте
 читает его, при закрытии записывает обратно. Если файла нет, окно создаёт демо-данные
@@ -32,8 +71,16 @@ cmake --build build -j
 
 ## Тесты
 
+Linux и macOS:
+
 ```sh
 ctest --test-dir build --output-on-failure
+```
+
+Windows:
+
+```powershell
+ctest --test-dir build -C Debug --output-on-failure
 ```
 
 61 тест GoogleTest покрывает модель, репозиторий, запросы каталога, фабрики и загрузку
